@@ -127,7 +127,9 @@ blockquote{margin:0;font:italic 400 clamp(23px,2.4vw,32px)/1.3 Georgia,'Times Ne
  .stick{--col:min(32vw,420px);--top:clamp(28px,6vh,60px);padding:var(--top) calc(var(--pad) + 20px) 18px calc(var(--pad) + var(--col) + 48px)}
  .stick>header{position:absolute;left:var(--pad);top:var(--top);width:var(--col)}
  h2{font-size:clamp(26px,2.5vw,38px)}
- .steps{--top:clamp(28px,6vh,60px);width:min(32vw,420px);top:calc(var(--top) + var(--cab,0px) + 22px)}.step{align-items:flex-start}
+ .steps{--top:clamp(28px,6vh,60px);width:min(32vw,420px);--ini:calc(var(--top) + var(--cab,0px) + 22px);top:var(--ini)}
+ /* la tarjeta va al centro de la pantalla; si es alta, sube solo hasta quedar bajo el titular */
+ .step{flex-direction:column;align-items:stretch}.step .card{flex:none}.step::before{content:"";flex:1 1 0}.step::after{content:"";flex:1 1 calc(var(--ini) - 20px)}
  .cover .stick{padding:0}
  .ent.der .card{margin-left:auto;margin-right:40px}.ent.der .f2 svg{left:-18%}.ent.izq .f2 svg{left:18%}
 }
