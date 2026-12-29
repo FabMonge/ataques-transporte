@@ -4,4 +4,4 @@ Especial de ECData (El Comercio) sobre los ataques contra el transporte público
 
 La página es un solo archivo, `index.html`, sin dependencias externas. Versión en revisión.
 
-Fuentes: Policiales - Trome, Ministerio del Interior, INPE, INEI. Zonas: APEIM. Calles: © colaboradores de OpenStreetMap, Overture Maps.
+Fuentes: Policiales - Trome, Ministerio Público, INEI. Zonas: APEIM. Calles: © colaboradores de OpenStreetMap, Overture Maps.
