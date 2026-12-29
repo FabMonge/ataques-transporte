@@ -434,10 +434,10 @@ const RED = ['#f4c3b5', '#e98d76', '#cf5640', '#9e2a1b', '#5e1209'], CERO = '#ef
 const C_AT = [[2, '1–2'], [5, '3–5'], [9, '6–9'], [14, '10–14'], [1e9, '15 o más']];
 const tono = (v, b, r) => v ? r[b.findIndex(x => v <= x[0])] : CERO;
 const zi = Object.keys(Z);
-function encajar(W, H) { const an = 2415, y0 = 40, al = 2050, k = Math.min(W / an, H / al); return {k, x: 0, y: -y0 * k, an, y0, al}; }
+function encajar(W, H) { const an = 2415, y0 = 40, al = 2050, k = Math.min(W / an, H / al); return {k, x: (W - an * k) / 2, y: -y0 * k, an, y0, al}; }
 function mapaSVG(W, H) {
   const e = encajar(W, H), px = c => [e.x + c[0] * e.k, e.y + c[1] * e.k];
-  let s = `<defs><clipPath id="cl"><rect x="0" y="0" width="${e.an * e.k}" height="${e.al * e.k}"/></clipPath></defs><g clip-path="url(#cl)"><g transform="translate(${e.x} ${e.y}) scale(${e.k})">`;
+  let s = `<defs><clipPath id="cl"><rect x="${e.x}" y="0" width="${e.an * e.k}" height="${e.al * e.k}"/></clipPath></defs><g clip-path="url(#cl)"><g transform="translate(${e.x} ${e.y}) scale(${e.k})">`;
   s += MAP.D.map(d => `<path class="d z${zi.indexOf(d.z)}" d="${d.p}" style="--a:${tono(d.a, C_AT, RED)}" data-k="${d.k}"/>`).join('');
   s += `<path class="lim" d="${MAP.L}"/>`;
   s += '</g></g>';
